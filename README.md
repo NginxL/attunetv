@@ -8,7 +8,7 @@
 
 Scan a QR code, connect your choice of AI, and ask from your phone while you watch.<br>Characters, plot twists, real history, filmmaking—follow your curiosity without covering the big screen.
 
-**[Start with your phone](docs/ai-setup.md)** · **[Set up your TV](docs/setup.md)** · **[Build with us](CONTRIBUTING.md)**
+**[Download the TV setup kit](https://github.com/thellis954/attunetv/releases/latest/download/AttuneTV-Setup.zip)** · **[Try it with a computer and phone](docs/ai-setup.md)** · **[Choose your TV](docs/setup.md)** · **[Build with us](CONTRIBUTING.md)**
 
 Samsung Tizen · Fire TV · Web + phone · Android TV / Google TV experimental
 
@@ -114,7 +114,7 @@ Open AttuneTV to a photo, clock and your installed apps. Keep favorites in the d
 
 After native installation, you can shut down the setup computer. The launcher runs on the TV; the companion uses the hosted service.
 
-**Download the current preview:** [Android APK 0.5.3](https://github.com/thellis954/attunetv/releases/latest/download/AttuneTV.apk) · [Samsung 0.2.1 unsigned WGT](https://github.com/thellis954/attunetv/releases/latest/download/AttuneTV-Samsung-UNSIGNED.wgt) · [Guided setup ZIP](https://github.com/thellis954/attunetv/releases/latest/download/AttuneTV-Setup.zip). All include the shared companion flow and use the hosted service. No GitHub login or source build is needed. Samsung requires your own TV signing certificate; [choose your installation path](docs/setup.md).
+**Download the current preview:** [Android APK 0.5.4](https://github.com/thellis954/attunetv/releases/latest/download/AttuneTV.apk) · [Samsung 0.2.1 unsigned WGT](https://github.com/thellis954/attunetv/releases/latest/download/AttuneTV-Samsung-UNSIGNED.wgt) · [Guided setup ZIP](https://github.com/thellis954/attunetv/releases/latest/download/AttuneTV-Setup.zip). All include the shared companion flow and use the hosted service. No GitHub login or source build is needed. Samsung requires your own TV signing certificate; [choose your installation path](docs/setup.md).
 
 Roku, Apple TV hardware, LG webOS and non-Android Fire TV do not yet have native packages. You can explore the separate browser/phone companion regardless of what you watch, with context entered manually; this does not add a launcher or overlay to those TVs.
 

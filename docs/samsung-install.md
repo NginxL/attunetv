@@ -131,7 +131,7 @@ Replace `YOUR_DEVICE_NAME` with the target name in Device Manager / `sdb devices
 
 ## 8. Pair and settle in
 
-Open **AttuneTV** in the TV's Apps list, choose **Pair phone**, and follow [the AI setup guide](ai-setup.md). Check remote focus, text size and QR readability. Enter the title, episode and progress, then try a real answer after connecting your provider privately.
+Open **AttuneTV** in the TV's Apps list, then choose **Ask → Pair phone**, and follow [the AI setup guide](ai-setup.md). Check remote focus, text size and QR readability. Enter the title, episode and progress, then try a real answer after connecting your provider privately.
 
 Return to your streaming app and use the paired phone while watching. Reopen AttuneTV to see the conversation on the TV. The installer computer can shut down after setup.
 
