@@ -10,6 +10,8 @@ Scan a QR code, connect your choice of AI, and ask from your phone while you wat
 
 **[Download the TV setup kit](https://github.com/thellis954/attunetv/releases/latest/download/AttuneTV-Setup.zip)** · **[Try it with a computer and phone](docs/ai-setup.md)** · **[Choose your TV](docs/setup.md)** · **[Build with us](CONTRIBUTING.md)**
 
+[Watch the 15-second illustrated tour](https://raw.githubusercontent.com/thellis954/attunetv/main/docs/demo/companion-tour.mp4) · Phone and TV browser fixtures, plus a physical Insignia capture.
+
 Samsung Tizen · Fire TV · Web + phone · Android TV / Google TV experimental
 
 [![Build APK](https://github.com/thellis954/attunetv/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/thellis954/attunetv/actions/workflows/build.yml) [![Companion checks](https://github.com/thellis954/attunetv/actions/workflows/samsung.yml/badge.svg?branch=main)](https://github.com/thellis954/attunetv/actions/workflows/samsung.yml) [![Public APK](https://img.shields.io/github/v/release/thellis954/attunetv?label=public%20APK&color=246878)](https://github.com/thellis954/attunetv/releases/latest) ![Status: Early preview](https://img.shields.io/badge/status-early_preview-d8ad70)
