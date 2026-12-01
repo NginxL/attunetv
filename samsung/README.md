@@ -33,7 +33,7 @@ capture playback, or automatically identify a scene.
 **Verification boundary:** automated service tests and desktop-browser tests use
 fixture credentials and responses. These verify request contracts and UI behavior,
 not paid inference, every provider/model combination, or Samsung hardware behavior.
-The deployed Vercel/Neon service has also passed real HTTPS pairing, setup-link and cross-screen context checks without a live API key. On November 20, 2026, version 0.1.0 was signed with a Samsung TV certificate, installed and launched on QN65Q65FN / Tizen 4.0. The device authorization profile had to be transferred before installation; the standard SDK signer then worked without modification. Visual quality, physical phone pairing and live provider answers still need acceptance. Public build artifacts are unsigned and each installer must sign for their target TV. See the [complete install guide](../docs/samsung-install.md) and [physical installation evidence](../docs/device-checks/samsung-qn65q65fn.md).
+The deployed Vercel/Neon service has also passed real HTTPS pairing, setup-link and cross-screen context checks without a live API key. On November 20, 2026, version 0.1.0 was signed with a Samsung TV certificate, installed and launched on QN65Q65FN / Tizen 4.0. The device authorization profile had to be transferred before installation; the standard SDK signer then worked without modification. Samsung Home 0.2.1 is now installed. The viewer confirmed phone pairing and provider setup. Live answers and final visual acceptance remain open. Public build artifacts are unsigned and each installer must sign for their target TV. See the [complete install guide](../docs/samsung-install.md) and [physical installation evidence](../docs/device-checks/samsung-qn65q65fn.md).
 
 ## For viewers: connecting AI
 
@@ -200,9 +200,9 @@ This creates and erases a temporary test pairing, checks the provider setup link
 and cross-screen manual context, and saves hosted-browser screenshots. It never
 submits an API key or makes a paid inference request.
 
-## Shared Fire TV connection (0.5.3 public preview)
+## Shared Fire TV connection (0.5.4 public preview)
 
-The public Fire TV 0.5.3 APK uses this same service and phone guide. Each TV has
+The public Fire TV 0.5.4 APK uses this same service and phone guide. Each TV has
 its own isolated room. Phone dictation is available in browsers exposing speech
 recognition and always requires review before sending. The browser's speech
 service handles dictation; the companion does not listen to the TV. Context edits
