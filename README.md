@@ -18,7 +18,7 @@ Keep your favorite apps in a glass dock over a new photograph each day. Add the 
 
 ## Make Home yours
 
-Pin the apps you use most, put them in your preferred order and hide the ones you rarely open. Search installed apps from Home or jump to Amazon’s movie and show search. Scan the Home setup QR code to set your greeting, weather and calendar from your phone.
+Pin the apps you use most, put them in your preferred order and hide the ones you rarely open. Search installed apps from Home or jump to Amazon’s movie and show search. Scan the Home setup QR code to set your greeting, weather and calendar from your phone. You can also choose how long Home waits before entering ambient mode.
 
 If you want the remote’s Home button to open AttuneTV, enable **Redirect Home button** in Settings. Switch it off to return to Amazon Home. Ad-free applies to the AttuneTV home screen. Streaming services control their own ads.
 
