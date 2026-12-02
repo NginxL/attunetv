@@ -5,7 +5,7 @@
   "functions": {
     "server.mjs": {
       "maxDuration": 120,
-      "includeFiles": "web/**"
+      "includeFiles": "{web/**,server/get.css,server/phone-feedback.js}"
     }
   },
   "headers": [
