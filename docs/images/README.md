@@ -11,6 +11,10 @@ Images are unretouched captures of the app. README sizing is presentation only. 
 | `menu-fire-tv.png` | Real Insignia capture from the same 0.3.3 session. | Remote app-organization menu on hardware. |
 | `companion-tv.png` | Chromium test capture, November 20, 2026, generated from `samsung/test/browser/companion.spec.mjs` at app source `6599f93`. | Actual browser UI, shared manual context and fixture conversation. Not captured on a Samsung TV and not a live AI answer. |
 | `companion-phone.png` | Same browser test, 390px phone viewport, full-page screenshot. Speech recognition and provider responses are test fixtures. | Phone interface, shared conversation and optional Dictate control. The conversation panel scrolls independently; its top message is partly outside that panel's visible area. |
+| `phone-provider-setup.png` | Chromium, 390 × 844, December 2, 2026, companion source `8ab24cf`. | Guided OpenAI setup immediately after a test pairing, before entering a key. |
+| `phone-viewing-context.png` | Same test browser and local fixture provider. | Viewer-entered example before saving the title, episode and progress. |
+
+The [15-second tour](../demo/companion-tour.mp4) and its inline GIF combine the two companion browser fixtures and the physical Insignia Home capture above. Text on the cards identifies each source.
 
 ## Refreshing the browser captures
 

@@ -10,7 +10,13 @@ Scan a QR code, connect your choice of AI, and ask from your phone while you wat
 
 **[Download the TV setup kit](https://github.com/thellis954/attunetv/releases/latest/download/AttuneTV-Setup.zip)** · **[Try it with a computer and phone](docs/ai-setup.md)** · **[Choose your TV](docs/setup.md)** · **[Build with us](CONTRIBUTING.md)**
 
-[Watch the 15-second illustrated tour](https://raw.githubusercontent.com/thellis954/attunetv/main/docs/demo/companion-tour.mp4) · Phone and TV browser fixtures, plus a physical Insignia capture.
+### “How do those two know each other?”
+
+<a href="https://raw.githubusercontent.com/thellis954/attunetv/main/docs/demo/companion-tour.mp4"><img src="docs/demo/companion-tour.gif" width="320" alt="15-second AttuneTV tour. Ask about the show from your paired phone, connect to GPT with an OpenAI API key, and customize the ad-free Fire TV Home."></a>
+
+**[Get the 15-second video (MP4)](https://raw.githubusercontent.com/thellis954/attunetv/main/docs/demo/companion-tour.mp4)**
+
+*The example conversation uses browser test screens. The Home screen was captured on an Insignia Fire TV.*
 
 Samsung Tizen · Fire TV · Web + phone · Android TV / Google TV experimental
 
@@ -40,6 +46,12 @@ Open AttuneTV on your TV—or open the [hosted preview](https://attunetv-samsung
 1. **Pair.** Open **Pair phone**, scan the QR code and approve the matching number on the TV companion.
 2. **Connect.** Follow the phone’s guided provider setup and enter your API key privately.
 3. **Watch and ask.** Add the title, episode and progress, return to your streaming app, and ask from your phone. Type or use phone dictation where supported. Follow-up questions stay in the same conversation.
+
+| Connect your provider | Tell it where you are in the story |
+| :---: | :---: |
+| [<img src="docs/images/phone-provider-setup.png" width="235" alt="Phone setup with OpenAI selected, links to pricing and API keys, and instructions to set a budget.">](docs/images/phone-provider-setup.png) | [<img src="docs/images/phone-viewing-context.png" width="235" alt="A viewer enters Severance, season 1 episode 2, and says they are 20 minutes in.">](docs/images/phone-viewing-context.png) |
+
+*Phone-browser test captures. To use GPT, connect your own OpenAI API key. API usage is billed separately from a ChatGPT subscription.*
 
 **The phone is part of the experience from the first question.** It gives you a comfortable keyboard, a place for longer answers and room to explore without putting chat over the movie. Reopen AttuneTV on the TV when you want to bring that conversation back to the big screen.
 
