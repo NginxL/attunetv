@@ -33,3 +33,12 @@ export function addDownloadRoutes(app, store, origin) {
     res.redirect(303, action === 'kit' ? kit : '/tv');
   });
 }
+
+export const phoneFooter = `<footer class="conversation"><button id="share-project" type="button">Share AttuneTV with a friend</button>
+<p id="share-result" aria-live="polite"></p>
+<details><summary>Join the private tester list</summary>
+<form id="tester-checkin"><label for="tester-name">Tester nickname</label><input id="tester-name" maxlength="32" minlength="2" pattern="[A-Za-z0-9_-]{2,32}" autocomplete="off" required>
+<label><input type="checkbox" id="tester-consent" required> Share my nickname, join date, future completed answer count and last answer date privately with the maker.</label>
+<p>You can use an alias. This report excludes your questions, viewing history and account details. Joining is optional. Remove your entry here at any time.</p>
+<button>Save my tester entry</button><button id="remove-tester" type="button">Remove my entry</button><p id="tester-result" aria-live="polite"></p></form></details>
+<script src="/phone-feedback.js" defer></script></footer>`;

@@ -193,3 +193,20 @@ test('campaign preview preserves only the allowlisted source on a new room', asy
   assert.equal(direct.headers.get('location'),'https://github.com/thellis954/attunetv/releases/latest/download/AttuneTV-Setup.zip');
   assert.equal((await service.store.one("SELECT n FROM attune_growth WHERE event='kit_click' AND source='direct'")).n,1);
 });
+
+test('a voluntary tester nickname requires paired-phone consent and can be erased',async t=>{
+  const {req,service,connected}=await fixture(t), p=await connected();
+  assert.equal((await req('/tester',{nickname:'TesterA',consent:true},p.tv)).status,403);
+  assert.equal((await req('/tester',{nickname:'TesterA'},p.phone)).status,400);
+  assert.equal((await req('/tester',{nickname:'TesterA',consent:true},p.phone)).status,200);
+  const rev=(await req('/state',undefined,p.phone)).body.revision;
+  await req('/messages',{id:'tester_message_001',question:'Fixture question',revision:rev},p.phone);
+  for(let i=0;i<40;i++){
+    if((await service.store.one('SELECT answers FROM attune_testers')).answers) break;
+    await new Promise(r=>setTimeout(r,10));
+  }
+  const row=await service.store.one('SELECT nickname,answers,last_answer FROM attune_testers');
+  assert.equal(row.nickname,'TesterA'); assert.equal(row.answers,1); assert.ok(row.last_answer);
+  assert.equal((await req('/tester',{remove:true},p.phone)).status,200);
+  assert.equal((await service.store.all('SELECT nickname FROM attune_testers')).length,0);
+});

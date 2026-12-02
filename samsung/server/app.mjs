@@ -1,5 +1,5 @@
 import express from 'express';
-import { addDownloadRoutes, channelOf, count } from './growth.mjs';
+import { addDownloadRoutes, channelOf, count, phoneFooter } from './growth.mjs';
 import { readFileSync } from 'node:fs';
 const serviceVersion = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 import { randomInt } from 'node:crypto';
@@ -98,12 +98,14 @@ export function createApp({ dbPath, encryptionKey, origin, provider = new Provid
             await count(store, current.source, 'returned_for_answer');
             current.countedReturn = true;
           }
+          if (!failure) await store.run('UPDATE attune_testers SET last_answer=?, answers=answers+1 WHERE room=?', day, room.id);
           await store.save(current);
         }
       });
     } catch { /* A failed invocation remains pending until its durable deadline, never retried automatically. */ }
   }
   addDownloadRoutes(app, store, origin);
+  app.get('/phone-feedback.js', (req,res) => res.sendFile(fileURLToPath(new URL('./phone-feedback.js', import.meta.url))));
   app.get('/get.css', (req,res) => res.sendFile(fileURLToPath(new URL('./get.css', import.meta.url))));
   app.get('/health', async (req, res) => { await store.one('SELECT 1 AS ok'); res.json({ ok: true, version: serviceVersion }); });
   app.get('/api/maintenance', async (req, res) => {
@@ -175,6 +177,7 @@ export function createApp({ dbPath, encryptionKey, origin, provider = new Provid
     stop(req.room.id);
     (await store.run("DELETE FROM sessions WHERE room=? AND role='phone'", req.room.id));
     (await store.forgetAccount(req.room.id));
+    await store.run('DELETE FROM attune_testers WHERE room=?',req.room.id);
     req.room.messages = []; req.room.revision++; (await store.save(req.room));
     (await store.run('INSERT INTO sessions VALUES(?,?,?,?)', pair.candidate, pair.room, 'phone', Date.now() + 30 * 86400000));
     (await store.run('DELETE FROM pairs WHERE room=?', req.room.id));
@@ -184,6 +187,20 @@ export function createApp({ dbPath, encryptionKey, origin, provider = new Provid
       await store.save(req.room);
     }
     res.json({ ok: true });
+  });
+  route('post', '/api/tester', async (req, res) => {
+    requirePhone(req);
+    if (req.body.remove === true) {
+      await store.run('DELETE FROM attune_testers WHERE room=?', req.room.id);
+    } else {
+      const nickname = req.body.nickname;
+      if (req.body.consent !== true || typeof nickname !== 'string' || !/^[a-zA-Z0-9_-]{2,32}$/.test(nickname)) {
+        fail('Choose a nickname of 2–32 letters, digits, underscores or dashes and confirm sharing.');
+      }
+      await store.run('INSERT INTO attune_testers(room,nickname,joined) VALUES(?,?,?) ON CONFLICT(room) DO UPDATE SET nickname=excluded.nickname',
+        req.room.id, nickname, new Date().toISOString().slice(0,10));
+    }
+    res.json({ok:true});
   });
   route('post', '/api/account/check', async (req, res) => {
     requirePhone(req);
@@ -242,7 +259,7 @@ export function createApp({ dbPath, encryptionKey, origin, provider = new Provid
   const publicDir = fileURLToPath(new URL('../web/', import.meta.url));
   app.get('/phone', (req, res) => {
     const page = readFileSync(publicDir + 'index.html','utf8');
-    res.type('html').send(page.replace('</main>', '<p class="fine"><a href="/get/friend" target="_blank" rel="noopener">Share AttuneTV or report your setup</a></p></main>'));
+    res.type('html').send(page.replace('</main>', '</main>' + phoneFooter));
   });
   app.get(['/tv', '/'], (req, res) => res.sendFile(publicDir + 'index.html'));
   app.use(express.static(publicDir, { etag: false, index: false }));
