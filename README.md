@@ -2,25 +2,56 @@
 
 # AttuneTV
 
-### Turn your phone into an AI companion for what you’re watching.
+### An ad-free home screen for your Fire TV
 
-**The show on your TV. The conversation in your hand.**
+Keep your favorite apps in a glass dock over a new photograph each day. Add the weather or your calendar, then open the app you want with your remote. Home is free to use and works without an AI account.
 
-Scan a QR code, connect your choice of AI, and ask from your phone while you watch.<br>Characters, plot twists, real history, filmmaking—follow your curiosity without covering the big screen.
+**[Download the TV setup kit](https://github.com/thellis954/attunetv/releases/latest/download/AttuneTV-Setup.zip)** · **[Install on Fire TV](docs/install.md)** · **[Choose your TV](docs/setup.md)**
 
-**[Download the TV setup kit](https://github.com/thellis954/attunetv/releases/latest/download/AttuneTV-Setup.zip)** · **[Try it with a computer and phone](docs/ai-setup.md)** · **[Choose your TV](docs/setup.md)** · **[Build with us](CONTRIBUTING.md)**
+</div>
+
+<a id="less-clutter-more-cinema"></a>
+
+![AttuneTV Home on an Insignia Fire TV, with a cityscape at dusk, a clock and a glass dock of favorite apps.](docs/images/home-fire-tv.png)
+
+*Captured on an Insignia Fire TV running a 0.5.0 development build. Later builds refine the glass panels and typography.*
+
+## Make Home yours
+
+Pin the apps you use most, put them in your preferred order and hide the ones you rarely open. Search installed apps from Home or jump to Amazon’s movie and show search. Scan the Home setup QR code to set your greeting, weather and calendar from your phone. You can also choose how long Home waits before entering ambient mode.
+
+If you want the remote’s Home button to open AttuneTV, enable **Redirect Home button** in Settings. Switch it off to return to Amazon Home. Ad-free applies to the AttuneTV home screen. Streaming services control their own ads.
+
+<table>
+<tr>
+<td width="50%"><a href="docs/images/apps-fire-tv.png"><img src="docs/images/apps-fire-tv.png" alt="AttuneTV all-apps grid with a bright focus outline on the selected AirPlay tile" width="100%"></a><br><strong>Your apps, beautifully organized.</strong><br>Open the grid with one press. Pin, move or hide.</td>
+<td width="50%"><a href="docs/images/menu-fire-tv.png"><img src="docs/images/menu-fire-tv.png" alt="AttuneTV app menu controlled with the TV remote" width="100%"></a><br><strong>Made for the remote.</strong><br>Clear selection, readable labels and simple actions.</td>
+</tr>
+</table>
+
+*Real Insignia grid and menu captures from 0.3.3; earlier artwork and styling. [All screenshot versions](docs/images/README.md).*
+
+### A Home inside Samsung, too
+
+Open AttuneTV to a photo, clock and your installed apps. Keep favorites in the dock, search your apps, and open **Ask** for the shared phone conversation. Everything on Home works without an AI account. Samsung's remote Home button still opens Smart Hub; pin AttuneTV there for quick access.
+
+![Samsung Home layout with landscape, clock, round shortcuts and favorites dock](docs/images/home-samsung-browser.png)
+
+*Browser capture with fixture app names; actual TV icon loading and layout geometry were checked separately. Samsung 0.2.1 is an in-app Home, not a system Home-button replacement. [Device checks](docs/device-checks/samsung-qn65q65fn.md).*
+
+## Meet Ask with AttuneTV
 
 ### “How do those two know each other?”
+
+When a familiar face turns up halfway through an episode, ask from your phone while everyone keeps watching. Tell AttuneTV the title, episode and how far you’ve watched. Your follow-up questions stay with that conversation.
+
+**[Try the companion with a computer and phone](docs/ai-setup.md)**
 
 <a href="https://raw.githubusercontent.com/thellis954/attunetv/main/docs/demo/companion-tour.mp4"><img src="docs/demo/companion-tour.gif" width="320" alt="15-second AttuneTV tour. Ask about the show from your paired phone, connect to GPT with an OpenAI API key, and customize the ad-free Fire TV Home."></a>
 
 **[Get the 15-second video (MP4)](https://raw.githubusercontent.com/thellis954/attunetv/main/docs/demo/companion-tour.mp4)**
 
 *The example conversation uses browser test screens. The Home screen was captured on an Insignia Fire TV.*
-
-Samsung Tizen · Fire TV · Web + phone · Android TV / Google TV experimental
-
-[![Build APK](https://github.com/thellis954/attunetv/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/thellis954/attunetv/actions/workflows/build.yml) [![Companion checks](https://github.com/thellis954/attunetv/actions/workflows/samsung.yml/badge.svg?branch=main)](https://github.com/thellis954/attunetv/actions/workflows/samsung.yml) [![Public APK](https://img.shields.io/github/v/release/thellis954/attunetv?label=public%20APK&color=246878)](https://github.com/thellis954/attunetv/releases/latest) ![Status: Early preview](https://img.shields.io/badge/status-early_preview-d8ad70)
 
 <table>
 <tr>
@@ -30,14 +61,6 @@ Samsung Tizen · Fire TV · Web + phone · Android TV / Google TV experimental
 </table>
 
 *Actual phone and TV companion interfaces from browser tests. Answers and dictation use fixtures; these are not live AI answers or Samsung-device captures. [Screenshot details](docs/images/README.md).*
-
-</div>
-
-**Give the phone beside you a part in movie night.** When a character makes a strange choice or a true story leaves you wanting to know more, pick up your phone and ask. AttuneTV keeps the title, episode, progress and conversation together, using the context you supply. Your TV keeps playing; your phone becomes the place to explore.
-
-**Free to download. Your choice of AI. No always-on computer.** Bring a provider API key for answers; API usage is billed separately. AttuneTV is an early preview, with [different experiences on each platform](#get-it-on-your-screen).
-
-## Meet Ask with AttuneTV
 
 ### Scan. Pair. Make it your companion.
 
@@ -53,12 +76,7 @@ Open AttuneTV on your TV—or open the [hosted preview](https://attunetv-samsung
 
 *Phone-browser test captures. To use GPT, connect your own OpenAI API key. API usage is billed separately from a ChatGPT subscription.*
 
-**The phone is part of the experience from the first question.** It gives you a comfortable keyboard, a place for longer answers and room to explore without putting chat over the movie. Reopen AttuneTV on the TV when you want to bring that conversation back to the big screen.
-
-On Samsung, AttuneTV opens to a cinematic Home with installed apps, favorites and app search. Open **Ask** for the full-screen companion; the phone is where you chat while Netflix, Prime Video or another built-in app plays. Fire TV streaming overlays are still in development and hidden in normal builds.
-
-**[Try it in your browser →](https://attunetv-samsung.vercel.app/tv)** · **[Pairing and AI setup →](docs/ai-setup.md)**
-
+On Samsung, open **Ask** inside AttuneTV, then return to your streaming app and keep chatting on your phone. Fire TV streaming overlays are hidden in normal builds.
 
 ### From “what just happened?” to “tell me more.”
 
@@ -75,45 +93,7 @@ Choose **OpenAI, Claude, Grok or Kimi** in guided phone setup. Follow the accoun
 
 **Tell it where you are in the story.** Enter the title, episode, progress and any detail the question needs. AttuneTV does not watch the video, listen to its audio or read its subtitles. Context helps guide answers; it does not guarantee accuracy or prevent every spoiler.
 
-## Less clutter. More cinema.
-
-**Room to breathe is part of the experience.** Deep colors, generous spacing, readable type and clear focus states keep the companion easy to follow from the couch. On the phone, a familiar conversation layout puts your question within reach.
-
-On Fire TV, that design extends all the way to Home: edge-to-edge photography, a thin oversized clock, translucent glass panels and a favorites dock built around your apps. No promotional feed on the AttuneTV home screen. Just a place that feels like yours.
-
-![AttuneTV Home on a real Insignia Fire TV: cinematic photography, a large thin clock, Search and Ask shortcuts, and a glass favorites dock.](docs/images/home-fire-tv.png)
-
-*Real Insignia capture · 0.5.0 development build, before later glass/font refinements. The launcher is the Fire TV experience; Samsung now has its own in-app Home; this image is the Fire TV version. Streaming apps are installed separately.*
-
-<table>
-<tr>
-<td width="50%"><a href="docs/images/apps-fire-tv.png"><img src="docs/images/apps-fire-tv.png" alt="AttuneTV all-apps grid with a bright focus outline on the selected AirPlay tile" width="100%"></a><br><strong>Your apps, beautifully organized.</strong><br>Open the grid with one press. Pin, move or hide.</td>
-<td width="50%"><a href="docs/images/menu-fire-tv.png"><img src="docs/images/menu-fire-tv.png" alt="AttuneTV app menu controlled with the TV remote" width="100%"></a><br><strong>Made for the remote.</strong><br>Clear selection, readable labels and simple actions.</td>
-</tr>
-</table>
-
-*Real Insignia grid and menu captures from 0.3.3; earlier artwork and styling. [All screenshot versions](docs/images/README.md).*
-
-The Fire TV launcher also includes **app search and a shortcut to Amazon’s movie/show search**, daily photography, ambient mode, a personal greeting, optional weather and calendar information. Scan a separate setup QR code to personalize Home from your phone. It works independently of AI.
-
-### A Home inside Samsung, too
-
-Open AttuneTV to a photo, clock and your installed apps. Keep favorites in the dock, search your apps, and open **Ask** for the shared phone conversation. Everything on Home works without an AI account. Samsung's remote Home button still opens Smart Hub; pin AttuneTV there for quick access.
-
-![Samsung Home layout with landscape, clock, round shortcuts and favorites dock](docs/images/home-samsung-browser.png)
-
-*Browser capture with fixture app names; actual TV icon loading and layout geometry were checked separately. Samsung 0.2.1 is an in-app Home, not a system Home-button replacement. [Device checks](docs/device-checks/samsung-qn65q65fn.md).*
-
-## Why AttuneTV?
-
-**Your phone becomes part of watching.** AttuneTV brings pairing, viewing context, AI choice and conversation continuity into one companion. The show stays on the TV; the questions, discoveries and follow-ups stay close at hand.
-
-- **Watch on TV. Explore on your phone.** Keep chatting while your streaming app is open, without an overlay covering the show.
-- **Keep the thread.** Your supplied title, episode, progress and earlier questions stay together in a shared conversation.
-- **Choose your AI.** Pick a provider and model through guided phone setup.
-- **Make the interface yours.** A spacious companion across TV and phone, plus a personal cinematic Home on Fire TV.
-
-[The product direction and competitive landscape →](docs/positioning.md)
+[Product direction and competitive landscape →](docs/positioning.md)
 
 ## Get it on your screen
 
@@ -121,8 +101,8 @@ Open AttuneTV to a photo, clock and your installed apps. Keep favorites in the d
 
 | Your screen | Your experience | Get started |
 | --- | --- | --- |
-| **Samsung Tizen** | Cinematic in-app Home, favorites, app search + TV/phone companion. Remote Home still opens Smart Hub. | **[Samsung setup](docs/samsung-install.md)** |
 | **Fire TV / Android-based Fire TV Stick** | Cinematic Home, app organization and search. Includes the shared AI companion and guided phone pairing. | **[Fire TV setup](docs/install.md)** |
+| **Samsung Tizen** | Cinematic in-app Home, favorites, app search + TV/phone companion. Remote Home still opens Smart Hub. | **[Samsung setup](docs/samsung-install.md)** |
 | **Web + phone** | Explore the shared companion before installing a TV app. Open the TV page on a computer, then pair your phone. | **[Open preview](https://attunetv-samsung.vercel.app/tv) · [Connect AI](docs/ai-setup.md)** |
 | **Android TV / Google TV** | Experimental APK path; physical-device compatibility still needs testing. | **[Testing guide](docs/android-tv-install.md)** |
 
@@ -147,6 +127,8 @@ Prime Video, Netflix, Apple TV, Disney+, Hulu, HBO Max, Peacock and Paramount+ a
 </details>
 
 ## Build the next version with us
+
+[![Build APK](https://github.com/thellis954/attunetv/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/thellis954/attunetv/actions/workflows/build.yml) [![Companion checks](https://github.com/thellis954/attunetv/actions/workflows/samsung.yml/badge.svg?branch=main)](https://github.com/thellis954/attunetv/actions/workflows/samsung.yml) [![Public APK](https://img.shields.io/github/v/release/thellis954/attunetv?label=public%20APK&color=246878)](https://github.com/thellis954/attunetv/releases/latest) ![Status: Early preview](https://img.shields.io/badge/status-early_preview-d8ad70)
 
 There is room here for people who care about **AI, thoughtful interfaces and making existing TVs more useful**. Improve a pairing flow, refine remote focus, test your TV, or help validate an integration.
 
@@ -201,6 +183,6 @@ The code is public and contributions are welcome, but the repository currently h
 
 ---
 
-**Your show. Your questions. Your companion.** [Pair your phone](docs/ai-setup.md), [set up your screen](docs/setup.md), or [help build it](CONTRIBUTING.md). Star the repo to help more people discover it.
+[Set up your Fire TV](docs/install.md), [pair your phone](docs/ai-setup.md), or [help build AttuneTV](CONTRIBUTING.md). Star the repo to help more people discover it.
 
 Built by [Tom Ellis](https://github.com/thellis954). Independent project; not an official Amazon, Samsung, OpenAI or streaming-service app. Product names and logos belong to their respective owners.
