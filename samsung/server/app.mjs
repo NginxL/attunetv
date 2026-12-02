@@ -1,4 +1,5 @@
 import express from 'express';
+import { addDownloadRoutes, channelOf, count } from './growth.mjs';
 import { readFileSync } from 'node:fs';
 const serviceVersion = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 import { randomInt } from 'node:crypto';
@@ -86,10 +87,24 @@ export function createApp({ dbPath, encryptionKey, origin, provider = new Provid
         const current = await store.room(room.id);
         if (!current || current.revision !== room.revision) return;
         const message = current.messages.find(m => m.id === answerId && m.status === 'pending' && m.deadline >= Date.now());
-        if (message) { message.text = failure || answer; message.status = failure ? 'error' : 'complete'; await store.save(current); }
+        if (message) {
+          message.text = failure || answer;
+          message.status = failure ? 'error' : 'complete';
+          const day = new Date().toISOString().slice(0,10);
+          if (!failure && !current.firstAnswerDay) {
+            await count(store, current.source, 'first_answer');
+            current.firstAnswerDay = day;
+          } else if (!failure && !current.countedReturn && current.firstAnswerDay !== day) {
+            await count(store, current.source, 'returned_for_answer');
+            current.countedReturn = true;
+          }
+          await store.save(current);
+        }
       });
     } catch { /* A failed invocation remains pending until its durable deadline, never retried automatically. */ }
   }
+  addDownloadRoutes(app, store, origin);
+  app.get('/get.css', (req,res) => res.sendFile(fileURLToPath(new URL('./get.css', import.meta.url))));
   app.get('/health', async (req, res) => { await store.one('SELECT 1 AS ok'); res.json({ ok: true, version: serviceVersion }); });
   app.get('/api/maintenance', async (req, res) => {
     if (!cronSecret || hash(req.headers.authorization || '') !== hash('Bearer ' + cronSecret)) fail('Unauthorized.', 401);
@@ -99,7 +114,11 @@ export function createApp({ dbPath, encryptionKey, origin, provider = new Provid
   route('post', '/api/tv', async (req, res) => {
     const n = (await store.one('SELECT COUNT(*) AS n FROM rooms')).n;
     if (n >= 1000) fail('This service has reached its preview capacity.', 503);
-    const { credential } = (await store.create()); res.status(201).json({ credential });
+    const { room, credential } = await store.create();
+    room.source = channelOf((req.headers.cookie || '').split(';').map(v => v.trim()).find(v => v.startsWith('attune_source='))?.slice('attune_source='.length));
+    await store.save(room);
+    res.clearCookie('attune_source', { path:'/api/tv' });
+    res.status(201).json({ credential });
   });
   route('post', '/api/pair/claim', async (req, res) => {
     const pair = (await store.one('SELECT * FROM pairs WHERE id=? AND expires>?', hash(text(req.body.ticket, 128)), Date.now()));
@@ -159,6 +178,11 @@ export function createApp({ dbPath, encryptionKey, origin, provider = new Provid
     req.room.messages = []; req.room.revision++; (await store.save(req.room));
     (await store.run('INSERT INTO sessions VALUES(?,?,?,?)', pair.candidate, pair.room, 'phone', Date.now() + 30 * 86400000));
     (await store.run('DELETE FROM pairs WHERE room=?', req.room.id));
+    if (!req.room.countedPair) {
+      await count(store, req.room.source, 'first_pair');
+      req.room.countedPair = true;
+      await store.save(req.room);
+    }
     res.json({ ok: true });
   });
   route('post', '/api/account/check', async (req, res) => {
@@ -216,7 +240,11 @@ export function createApp({ dbPath, encryptionKey, origin, provider = new Provid
     res.clearCookie('attune_phone', { path: '/' }); res.json({ ok: true });
   });
   const publicDir = fileURLToPath(new URL('../web/', import.meta.url));
-  app.get(['/tv', '/phone', '/'], (req, res) => res.sendFile(publicDir + 'index.html'));
+  app.get('/phone', (req, res) => {
+    const page = readFileSync(publicDir + 'index.html','utf8');
+    res.type('html').send(page.replace('</main>', '<p class="fine"><a href="/get/friend" target="_blank" rel="noopener">Share AttuneTV or report your setup</a></p></main>'));
+  });
+  app.get(['/tv', '/'], (req, res) => res.sendFile(publicDir + 'index.html'));
   app.use(express.static(publicDir, { etag: false, index: false }));
   app.use((error, req, res, next) => {
     if (res.headersSent) return next(error);

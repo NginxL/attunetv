@@ -157,3 +157,39 @@ test('packaged-TV origin allowance does not admit arbitrary file or web origins'
     assert.equal((await req('/clear', {}, p.tv, { Origin: candidate })).status, 403);
   }
 });
+
+test('activation counters count a room once and omit transcript and credentials', async t => {
+  const {req, service, connected} = await fixture(t);
+  const p = await connected();
+  const room = await service.store.room((await service.store.authenticate(p.tv)).room);
+  // Simulate an existing room with an answer on an earlier UTC day.
+  room.firstAnswerDay = '2020-01-01';
+  await service.store.save(room);
+  for (const id of ['growth_fixture_id01', 'growth_fixture_id02']) {
+    await req('/messages', {id, question:'private test question', revision:room.revision}, p.phone);
+    for (let i=0; i<40; i++) {
+      const state = (await req('/state', undefined, p.phone)).body;
+      if (!state.messages.some(m=>m.status==='pending')) break;
+      await new Promise(resolve=>setTimeout(resolve,10));
+    }
+  }
+  const rows = await service.store.all('SELECT source,event,n FROM attune_growth ORDER BY event');
+  assert.deepEqual(rows.map(r=>[r.source,r.event,r.n]), [['direct','first_pair',1],['direct','returned_for_answer',1]]);
+});
+
+test('campaign preview preserves only the allowlisted source on a new room', async t => {
+  const {service, req} = await fixture(t);
+  const server = service.app.listen(0, '127.0.0.1');
+  await new Promise(resolve=>server.once('listening',resolve));
+  t.after(()=>server.close());
+  const address = 'http://127.0.0.1:'+server.address().port;
+  const result = await fetch(address+'/get/tiktok/preview', {method:'POST',headers:{Origin:origin},redirect:'manual'});
+  assert.equal(result.status,303);
+  const cookie = result.headers.get('set-cookie').split(';')[0];
+  const tv = (await req('/tv', {}, undefined, {Cookie:cookie})).body.credential;
+  assert.equal((await service.store.room((await service.store.authenticate(tv)).room)).source,'tiktok');
+  assert.equal((await service.store.one("SELECT n FROM attune_growth WHERE event='preview_click' AND source='tiktok'")).n,1);
+  const direct = await fetch(address+'/get/not-a-channel/kit',{method:'POST',headers:{Origin:origin},redirect:'manual'});
+  assert.equal(direct.headers.get('location'),'https://github.com/thellis954/attunetv/releases/latest/download/AttuneTV-Setup.zip');
+  assert.equal((await service.store.one("SELECT n FROM attune_growth WHERE event='kit_click' AND source='direct'")).n,1);
+});

@@ -173,7 +173,7 @@ No. Home redirection brings AttuneTV forward when Amazon Home opens; Amazon pack
 <details>
 <summary><strong>What about privacy?</strong></summary>
 
-The Home service does not read screen content. Chat sends your questions and supplied context to your chosen provider through the hosted service. Provider keys and stored conversations are encrypted at rest; this is not end-to-end encryption from the service operator. Use Disconnect & erase to remove the room, key and sessions from the service. Provider retention policies apply separately.
+Campaign links count setup clicks by channel. The companion counts first pairing, first completed answer and a completed answer on a later UTC day per room. These aggregate counters contain no viewer identity or chat content. Voluntary setup reports on GitHub show the reporter’s public username. The Home service does not read screen content. Chat sends your questions and supplied context to your chosen provider through the hosted service. Provider keys and stored conversations are encrypted at rest; this is not end-to-end encryption from the service operator. Use Disconnect & erase to remove the room, key and sessions from the service. Provider retention policies apply separately.
 
 Optional phone dictation uses the browser’s speech service. The separate launcher-settings page is temporary, PIN-protected local HTTP; use trusted Wi-Fi. Photos, weather and calendar feeds contact their respective providers. Never include keys, pairing credentials or private calendar URLs in bug reports.
 

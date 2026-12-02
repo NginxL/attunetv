@@ -3,6 +3,7 @@ import { randomBytes, createCipheriv, createDecipheriv } from 'node:crypto';
 import { token, hash, Store } from './store.mjs';
 
 const schema = `
+CREATE TABLE IF NOT EXISTS attune_growth (day TEXT NOT NULL, source TEXT NOT NULL, event TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY(day,source,event));
 CREATE TABLE IF NOT EXISTS rooms (id TEXT PRIMARY KEY, data TEXT NOT NULL, touched BIGINT NOT NULL);
 CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, room TEXT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE, role TEXT NOT NULL, expires BIGINT NOT NULL);
 CREATE TABLE IF NOT EXISTS pairs (id TEXT PRIMARY KEY, room TEXT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE, expires BIGINT NOT NULL, candidate TEXT, code TEXT);
