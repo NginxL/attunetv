@@ -1,6 +1,6 @@
 import express from 'express';
 
-const channels = new Set(['direct', 'github', 'tiktok', 'linkedin', 'creator', 'aftvnews', 'friend', 'qa']);
+const channels = new Set(['direct', 'github', 'tiktok', 'linkedin', 'creator', 'aftvnews', 'friend', 'shorts', 'betabound', 'peerlist', 'qa']);
 export const channelOf = value => channels.has(value) ? value : 'direct';
 const kit = 'https://github.com/thellis954/attunetv/releases/latest/download/AttuneTV-Setup.zip';
 const report = 'https://github.com/thellis954/attunetv/issues/new?template=setup-feedback.md';

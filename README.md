@@ -18,7 +18,7 @@ Keep your favorite apps in a glass dock over a new photograph each day. Add the 
 
 <a href="https://raw.githubusercontent.com/thellis954/attunetv/main/docs/demo/companion-tour.mp4"><img src="docs/demo/companion-tour.gif" width="320" alt="15-second AttuneTV tour. See the ad-free Fire TV Home, ask about a character from your paired phone, then choose how to get started."></a>
 
-**[Get the 15-second video (MP4)](https://raw.githubusercontent.com/thellis954/attunetv/main/docs/demo/companion-tour.mp4)**
+**[Get the 15-second video (MP4)](https://raw.githubusercontent.com/thellis954/attunetv/main/docs/demo/companion-tour.mp4)** · [Download the carousel, cover and video (ZIP)](https://raw.githubusercontent.com/thellis954/attunetv/main/docs/demo/AttuneTV-media-kit.zip)
 
 *First, Home on an Insignia Fire TV. Then, phone chat and provider setup in browser tests with an example conversation.*
 
