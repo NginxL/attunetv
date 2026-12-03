@@ -14,7 +14,7 @@ Images are unretouched captures of the app. README sizing is presentation only. 
 | `phone-provider-setup.png` | Chromium, 390 × 844, December 2, 2026, companion source `8ab24cf`. | Guided OpenAI setup immediately after a test pairing, before entering a key. |
 | `phone-viewing-context.png` | Same test browser and local fixture provider. | Viewer-entered example before saving the title, episode and progress. |
 
-The [15-second tour](../demo/companion-tour.mp4) and its inline GIF combine the two companion browser fixtures and the physical Insignia Home capture above. Text on the cards identifies each source.
+The [15-second tour](../demo/companion-tour.mp4) and its inline GIF open on the physical Insignia Home capture, then show the companion browser fixtures and the phone’s guided OpenAI setup. Text on the cards identifies each source.
 
 ## Refreshing the browser captures
 
