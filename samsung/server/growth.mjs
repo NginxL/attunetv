@@ -16,6 +16,7 @@ export function addDownloadRoutes(app, store, origin) {
     res.type('html').send(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Get AttuneTV</title><link rel="stylesheet" href="/get.css"><main>
     <p class="brand">AttuneTV</p><h1>An ad-free home screen<br>for your Fire TV.</h1>
     <p>Pin your favorite apps over a daily photograph and add the weather or your calendar. Home works without AI. To ask about a show, pair your phone and enter your episode. Answers use your own provider API key with separate billing.</p>
+    ${source === 'betabound' ? '<p><strong>Join the free Fire TV Home beta test.</strong> On an Android-based Fire TV, install the kit below and pin one app. Use “Share a setup result” below to tell us your TV model and the last step you reached. The launcher test requires no AI account.</p>' : ''}
     <form method="post"><button formaction="/get/${source}/kit">Download the TV setup kit</button><button class="secondary" formaction="/get/${source}/preview">Try with a computer and phone</button></form>
     <p>On your phone now? Open this page on your computer to install or scan the pairing code. The kit includes the Fire TV APK and the Samsung package. Samsung requires signing for your TV.</p>
     <p><a href="https://github.com/thellis954/attunetv/blob/main/docs/setup.md">Choose your TV and see the steps</a> · <a href="https://raw.githubusercontent.com/thellis954/attunetv/main/docs/demo/companion-tour.mp4">Watch the 15-second tour</a></p>

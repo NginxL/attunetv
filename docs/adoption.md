@@ -1,6 +1,6 @@
 # Measuring installs and companion use
 
-Use the hosted campaign pages when sharing. Replace the final path segment of https://attunetv-samsung.vercel.app/get/direct with tiktok, linkedin, creator, aftvnews, github or friend. Use qa for checks. A page open or a social preview crawler does not count as a kit click. The kit button records a request then redirects to the current public ZIP. GitHub separately reports asset downloads, including CI and repeat downloads.
+Use the hosted campaign pages when sharing. Replace the final path segment of https://attunetv-samsung.vercel.app/get/direct with tiktok, linkedin, shorts, betabound, peerlist, creator, aftvnews, github or friend. Use qa for checks. A page open or a social preview crawler does not count as a kit click. The kit button records a request then redirects to the current public ZIP. GitHub separately reports asset downloads, including CI and repeat downloads.
 
 Open the project's Neon SQL Editor and run this read-only report. It needs only the aggregate table, never production keys, sessions or conversations.
 
