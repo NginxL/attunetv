@@ -1,6 +1,6 @@
 import express from 'express';
 
-const channels = new Set(['direct', 'github', 'tiktok', 'linkedin', 'creator', 'aftvnews', 'friend', 'qa']);
+const channels = new Set(['direct', 'github', 'tiktok', 'linkedin', 'creator', 'aftvnews', 'friend', 'shorts', 'betabound', 'peerlist', 'qa']);
 export const channelOf = value => channels.has(value) ? value : 'direct';
 const kit = 'https://github.com/thellis954/attunetv/releases/latest/download/AttuneTV-Setup.zip';
 const report = 'https://github.com/thellis954/attunetv/issues/new?template=setup-feedback.md';
@@ -13,9 +13,16 @@ export function addDownloadRoutes(app, store, origin) {
   app.get(['/get', '/get/:channel'], (req, res) => {
     const source = channelOf(req.params.channel);
     res.set('Content-Security-Policy', "default-src 'self'; form-action 'self' https://github.com https://release-assets.githubusercontent.com; frame-ancestors 'none'; base-uri 'none'");
-    res.type('html').send(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Get AttuneTV</title><link rel="stylesheet" href="/get.css"><main>
-    <p class="brand">AttuneTV</p><h1>The show on your TV.<br>The conversation in your hand.</h1>
-    <p>Pair your phone, enter your episode and ask about the scene while everyone keeps watching. Real answers use your provider API key and separate billing.</p>
+    res.type('html').send(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Get AttuneTV</title>
+    <meta property="og:type" content="website"><meta property="og:title" content="AttuneTV — An ad-free home screen for your Fire TV">
+    <meta property="og:description" content="Pin your favorite apps over a daily photograph. Pair your phone when a question comes up during a show.">
+    <meta property="og:image" content="https://raw.githubusercontent.com/thellis954/attunetv/main/docs/demo/fire-tv-home-cover.jpg">
+    <meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="AttuneTV’s ad-free Home on an Insignia Fire TV, with a cityscape and a dock of favorite apps.">
+    <meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/get.css"><main>
+    <p class="brand">AttuneTV</p><h1>An ad-free home screen<br>for your Fire TV.</h1>
+    <p>Pin your favorite apps over a daily photograph and add the weather or your calendar. Home works without AI. To ask about a show, pair your phone and enter your episode. Answers use your own provider API key with separate billing.</p>
+    ${source === 'betabound' ? '<p><strong>Join the free Fire TV Home beta test.</strong> On an Android-based Fire TV, install the kit below and pin one app. Use “Share a setup result” below to tell us your TV model and the last step you reached. The launcher test requires no AI account.</p>' : ''}
     <form method="post"><button formaction="/get/${source}/kit">Download the TV setup kit</button><button class="secondary" formaction="/get/${source}/preview">Try with a computer and phone</button></form>
     <p>On your phone now? Open this page on your computer to install or scan the pairing code. The kit includes the Fire TV APK and the Samsung package. Samsung requires signing for your TV.</p>
     <p><a href="https://github.com/thellis954/attunetv/blob/main/docs/setup.md">Choose your TV and see the steps</a> · <a href="https://raw.githubusercontent.com/thellis954/attunetv/main/docs/demo/companion-tour.mp4">Watch the 15-second tour</a></p>
